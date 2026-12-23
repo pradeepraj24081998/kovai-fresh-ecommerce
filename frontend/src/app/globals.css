@@ -1,0 +1,465 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-canvas: #F6F8FA;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F1F5F9;
+  --color-border-subtle: #E6EAF0;
+  --color-border-strong: #CBD5E1;
+
+  --color-brand-50: #ECFDF5;
+  --color-brand-100: #D1FAE5;
+  --color-brand-500: #10B981;
+  --color-brand-600: #059669;
+  --color-brand-700: #047857;
+
+  --color-ink-primary: #0F172A;
+  --color-ink-secondary: #475569;
+  --color-ink-muted: #94A3B8;
+
+  --font-sans: var(--font-inter, "Inter"), ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --radius-card: 14px;
+  --radius-control: 10px;
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+  --shadow-card-hover: 0 4px 12px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-popover: 0 12px 32px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+@layer base {
+  :root {
+    --primary: #059669;
+    --primary-bright: #10B981;
+    --primary-hover: #047857;
+    --primary-light: #ECFDF5;
+    --primary-border: #A7F3D0;
+
+    --accent: #F59E0B;
+    --accent-light: #FFFBEB;
+
+    --canvas: #F6F8FA;
+    --surface: #FFFFFF;
+    --surface-muted: #F8FAFC;
+    --border: #E6EAF0;
+    --border-strong: #CBD5E1;
+
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #94A3B8;
+
+    --success: #059669;
+    --success-bg: #ECFDF5;
+    --warning: #B45309;
+    --warning-bg: #FFFBEB;
+    --danger: #DC2626;
+    --danger-bg: #FEF2F2;
+    --info: #2563EB;
+    --info-bg: #EFF6FF;
+
+    --radius-card: 14px;
+    --radius-control: 10px;
+    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+    --shadow-card-hover: 0 6px 18px rgba(15, 23, 42, 0.07), 0 2px 4px rgba(15, 23, 42, 0.04);
+
+    --z-topbar: 30;
+    --z-sidebar: 40;
+    --z-modal: 50;
+    --z-toast: 60;
+
+    /* 7-Tone Semantic Icon Color System */
+    --tone-emerald: #059669;
+    --tone-emerald-bg: #ECFDF5;
+    --tone-emerald-ring: #A7F3D0;
+
+    --tone-blue: #2563EB;
+    --tone-blue-bg: #EFF6FF;
+    --tone-blue-ring: #BFDBFE;
+
+    --tone-violet: #7C3AED;
+    --tone-violet-bg: #F5F3FF;
+    --tone-violet-ring: #DDD6FE;
+
+    --tone-amber: #D97706;
+    --tone-amber-bg: #FFFBEB;
+    --tone-amber-ring: #FDE68A;
+
+    --tone-rose: #E11D48;
+    --tone-rose-bg: #FFF1F2;
+    --tone-rose-ring: #FECDD3;
+
+    --tone-teal: #0891B2;
+    --tone-teal-bg: #ECFEFF;
+    --tone-teal-ring: #A5F3FC;
+
+    --tone-slate: #64748B;
+    --tone-slate-bg: #F1F5F9;
+    --tone-slate-ring: #E2E8F0;
+  }
+
+  ::selection {
+    background-color: #D1FAE5;
+    color: #065F46;
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--text-primary);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+}
+
+/* Tabular numerals for currency, counts & KPIs */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Premium SaaS admin theme scope */
+.admin-shell {
+  background-color: var(--canvas);
+  color: var(--text-primary);
+}
+
+.admin-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 180ms ease-out, border-color 180ms ease-out, transform 180ms ease-out;
+}
+
+.admin-card-interactive:hover {
+  box-shadow: var(--shadow-card-hover);
+  border-color: #D5DCE6;
+  transform: translateY(-1px);
+}
+
+.admin-focus:focus-visible {
+  outline: 2px solid #10B981;
+  outline-offset: 2px;
+}
+
+/* Accessible subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Glassmorphism utilities */
+.glass {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Shimmer skeleton */
+@keyframes kf-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.kf-skeleton {
+  background: linear-gradient(90deg, #F1F5F9 25%, #E6EAF0 50%, #F1F5F9 75%);
+  background-size: 200% 100%;
+  animation: kf-shimmer 1.4s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+/* Smooth fade-in for modals and drawers */
+@keyframes kf-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.kf-animate-in {
+  animation: kf-fade-in 180ms ease-out;
+}
+
+/* Badge pulse animation */
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.03); }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s infinite ease-in-out;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .kf-skeleton,
+  .kf-animate-in,
+  .animate-pulse-subtle,
+  .admin-card,
+  .admin-card-interactive {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* =====================================================================
+   UNIVERSAL LIGHT SAAS THEME TRANSFORMATION FOR ADMIN SUB-PAGES
+   Preserves 100% of markup, logic, handlers, and API calls while
+   converting legacy heavy dark slate tokens into crisp, high-contrast,
+   WCAG-AA light SaaS surfaces (#F6F8FA canvas, #FFFFFF cards, #E6EAF0 borders).
+   ===================================================================== */
+.admin-content {
+  color: #0F172A;
+}
+
+/* Surfaces & backgrounds */
+.admin-content :is(.bg-slate-900, .bg-slate-950, .bg-slate-900\/60, .bg-slate-900\/50, .bg-slate-900\/40, .bg-slate-900\/70, .bg-slate-900\/80, .bg-slate-900\/90, .bg-slate-800, .bg-slate-800\/40, .bg-slate-800\/50, .bg-slate-800\/60, .bg-slate-800\/70, .bg-slate-800\/80, .bg-slate-800\/90) {
+  background-color: #FFFFFF;
+}
+
+/* Subtle nested wells / table headers / toolbar chips */
+.admin-content thead tr,
+.admin-content :is(.bg-slate-900\/60, .bg-slate-900\/50, .bg-slate-900\/40) {
+  background-color: #F8FAFC;
+}
+
+/* Cards with rounded borders get soft SaaS depth */
+.admin-content :is(.rounded-3xl, .rounded-2xl):is(.bg-slate-800\/60, .bg-slate-900, .bg-slate-900\/60, .bg-slate-800\/80) {
+  box-shadow: var(--shadow-card);
+  border-color: #E6EAF0;
+}
+
+/* Hover rows & surfaces */
+.admin-content :is(.hover\:bg-slate-800\/40, .hover\:bg-slate-700\/20, .hover\:bg-slate-700\/30, .hover\:bg-slate-700\/40, .hover\:bg-slate-700\/50, .hover\:bg-slate-800\/60, .hover\:bg-slate-800, .hover\:bg-slate-900):hover {
+  background-color: #F8FAFC;
+}
+.admin-content .hover\:bg-slate-700:hover {
+  background-color: #F1F5F9;
+}
+
+/* Borders & dividers */
+.admin-content :is(.border-slate-700, .border-slate-700\/50, .border-slate-700\/60, .border-slate-700\/80, .border-slate-800, .border-slate-800\/80, .border-slate-900, .border-slate-600) {
+  border-color: #E6EAF0;
+}
+.admin-content :is(.divide-slate-700\/50, .divide-slate-800, .divide-slate-700) > :not([hidden]) ~ :not([hidden]) {
+  border-color: #EEF2F6;
+}
+
+/* Typography hierarchy (preserve white text inside solid colored buttons/badges!) */
+.admin-content :is(h1, h2, h3, h4, strong, th, td, div, span, p, a, label, button).text-white:not(
+  .bg-emerald-600, .bg-emerald-500, .bg-emerald-700,
+  .bg-rose-600, .bg-rose-500, .bg-red-600,
+  .bg-blue-600, .bg-indigo-600, .bg-amber-600, .bg-amber-500,
+  .bg-purple-600, .bg-teal-600, .bg-green-600, .bg-slate-600, .bg-slate-950,
+  .bg-emerald-600 *, .bg-emerald-500 *, .bg-rose-600 *, .bg-blue-600 *, .bg-amber-500 *, .bg-indigo-600 *, .bg-purple-600 *
+) {
+  color: #0F172A;
+}
+.admin-content .text-slate-100,
+.admin-content .text-slate-200 {
+  color: #1E293B;
+}
+.admin-content .text-slate-300 {
+  color: #334155;
+}
+.admin-content .text-slate-400 {
+  color: #64748B;
+}
+.admin-content .text-slate-500 {
+  color: #64748B;
+}
+.admin-content .hover\:text-white:hover:not(.bg-emerald-600, .bg-rose-600, .bg-blue-600) {
+  color: #0F172A;
+}
+
+/* Inputs, selects & textareas */
+.admin-content :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]) {
+  background-color: #FFFFFF;
+  border-color: #E2E8F0;
+  color: #0F172A;
+  border-radius: 10px;
+}
+.admin-content :is(input, select, textarea)::placeholder {
+  color: #94A3B8;
+}
+.admin-content :is(input, select, textarea):focus {
+  border-color: #10B981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+  outline: none;
+}
+
+/* Soft semantic tinted badges (WCAG AA on light surfaces — includes opacity variants!) */
+.admin-content :is(
+  .bg-emerald-950, .bg-emerald-950\/40, .bg-emerald-950\/60, .bg-emerald-950\/70, .bg-emerald-950\/80, .bg-emerald-950\/90,
+  .bg-emerald-900, .bg-emerald-900\/40, .bg-emerald-900\/60, .bg-emerald-900\/80,
+  .bg-emerald-500\/10, .bg-emerald-500\/15, .bg-emerald-500\/20, .bg-emerald-600\/20
+) {
+  background-color: #ECFDF5;
+}
+.admin-content .text-emerald-400,
+.admin-content .text-emerald-300 {
+  color: #047857;
+}
+.admin-content :is(
+  .border-emerald-800, .border-emerald-800\/40, .border-emerald-800\/50, .border-emerald-800\/60, .border-emerald-800\/80,
+  .border-emerald-500\/20, .border-emerald-500\/30, .border-emerald-500\/40
+) {
+  border-color: #A7F3D0;
+}
+
+.admin-content :is(
+  .bg-amber-950, .bg-amber-950\/40, .bg-amber-950\/60, .bg-amber-950\/70, .bg-amber-950\/80,
+  .bg-amber-500\/10, .bg-amber-500\/15, .bg-amber-500\/20
+) {
+  background-color: #FFFBEB;
+}
+.admin-content .text-amber-400,
+.admin-content .text-amber-300 {
+  color: #B45309;
+}
+.admin-content :is(.border-amber-800, .border-amber-800\/60, .border-amber-500\/30, .border-amber-500\/40) {
+  border-color: #FDE68A;
+}
+
+.admin-content :is(
+  .bg-rose-950, .bg-rose-950\/40, .bg-rose-950\/60, .bg-rose-950\/70, .bg-rose-950\/80,
+  .bg-rose-500\/10, .bg-rose-500\/15, .bg-rose-500\/20
+) {
+  background-color: #FFF1F2;
+}
+.admin-content .text-rose-400,
+.admin-content .text-rose-300 {
+  color: #BE123C;
+}
+.admin-content :is(.border-rose-800, .border-rose-800\/60, .border-rose-500\/20, .border-rose-500\/30, .border-rose-500\/40) {
+  border-color: #FECDD3;
+}
+
+.admin-content :is(
+  .bg-blue-950, .bg-blue-950\/40, .bg-blue-950\/60, .bg-blue-950\/70, .bg-blue-950\/80,
+  .bg-blue-500\/10, .bg-blue-500\/15, .bg-blue-500\/20
+) {
+  background-color: #EFF6FF;
+}
+.admin-content .text-blue-400,
+.admin-content .text-blue-300 {
+  color: #1D4ED8;
+}
+.admin-content :is(.border-blue-800, .border-blue-500\/30, .border-blue-500\/40) {
+  border-color: #BFDBFE;
+}
+
+.admin-content :is(
+  .bg-cyan-950, .bg-cyan-950\/60, .bg-cyan-500\/10, .bg-cyan-500\/15, .bg-cyan-500\/20,
+  .bg-teal-950, .bg-teal-500\/10, .bg-teal-500\/15
+) {
+  background-color: #ECFEFF;
+}
+.admin-content :is(.text-cyan-400, .text-cyan-300, .text-teal-400) {
+  color: #0E7490;
+}
+
+.admin-content :is(.bg-purple-950, .bg-indigo-950, .bg-purple-500\/10, .bg-indigo-500\/10, .bg-indigo-500\/15, .bg-violet-500\/10) {
+  background-color: #F5F3FF;
+}
+.admin-content :is(.text-purple-400, .text-purple-300, .text-indigo-400, .text-violet-400) {
+  color: #6D28D9;
+}
+
+/* Fix dark badge / WhatsApp bubble contrast inside WhatsApp phone preview */
+.admin-content .bg-\[\#0b141a\],
+.admin-content .bg-\[\#0b141a\] *,
+.admin-content .bg-\[\#005c4b\],
+.admin-content .bg-\[\#005c4b\] *,
+.admin-content .bg-\[\#202c33\],
+.admin-content .bg-\[\#202c33\] * {
+  color: #E9EDEF !important;
+}
+.admin-content .bg-\[\#005c4b\] {
+  background-color: #005C4B !important;
+}
+.admin-content .bg-\[\#0b141a\] {
+  background-color: #0B141A !important;
+}
+.admin-content .bg-\[\#202c33\] {
+  background-color: #202C33 !important;
+}
+
+/* Ensure crisp KPI contrast & prevent faint washed-out numbers */
+.admin-content .text-2xl.text-white,
+.admin-content .text-xl.text-white,
+.admin-content .text-3xl.text-white {
+  color: #0F172A;
+}
+
+/* Modal backdrops stay dim with crisp white dialog surface */
+.admin-content .bg-black\/70,
+.admin-content .bg-black\/60,
+.admin-content .bg-black\/80 {
+  background-color: rgba(15, 23, 42, 0.38);
+}
+
+/* Solid CTA buttons always keep crisp white text */
+.admin-content :is(button, a).bg-emerald-600 {
+  background-color: #059669;
+  color: #FFFFFF;
+}
+.admin-content :is(button, a).bg-emerald-600:hover {
+  background-color: #047857;
+  color: #FFFFFF;
+}
+.admin-content :is(button, a).bg-rose-600 {
+  background-color: #DC2626;
+  color: #FFFFFF;
+}
+.admin-content :is(button, a).bg-amber-500 {
+  background-color: #F59E0B;
+  color: #0F172A;
+}
+
+/* Table row comfort & sticky headers */
+.admin-content table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.admin-content thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: #F8FAFC;
+  color: #64748B;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.admin-content tbody tr {
+  transition: background-color 140ms ease-out;
+}
+.admin-content tbody tr:hover {
+  background-color: #F8FAFC;
+}
+.admin-content td,
+.admin-content th {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Light theme focus ring for accessibility */
+.admin-content :is(button, a):focus-visible {
+  outline: 2px solid #10B981;
+  outline-offset: 2px;
+}
+
+/* Dark-gradient hero banners inside legacy pages convert to calm white cards */
+.admin-content .bg-gradient-to-r,
+.admin-content .bg-gradient-to-br {
+  background-image: linear-gradient(135deg, #FFFFFF 0%, #F0FDF4 100%);
+  border-color: #E6EAF0;
+}
